@@ -3,6 +3,8 @@
 **I work in AdTech by day. After hours, I build products with AI agents.**<br>
 I keep a [build journal on Telegram](https://t.me/FounderByAI) in Russian, including the experiments that go sideways.
 
+[ReloSale](#relosale) · [ContentForge](#contentforge) · [AI video experiments](#ai-video-experiments)
+
 ## ReloSale
 
 When you move abroad, you need a place to live, a few pieces of furniture and someone who can help in your language. I built [ReloSale](https://www.relosale.com/en) to put all three in one place.
