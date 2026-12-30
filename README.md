@@ -1,8 +1,24 @@
 ![Two robotic arms assembling the lime-green FounderByAI mark](assets/workshop.png)
 
-**I'm an entrepreneur and AI builder with a background in media buying.** I run my own advertising agency. My other projects include a marketplace for people moving abroad and tools for producing articles and animated videos.
+**I'm an entrepreneur and AI builder.** I run an advertising agency and founded ReloSale, a marketplace for people moving abroad. I use AI agents for product research, prototyping and code review.
 
-[AdTech](#adtech) · [ReloSale](#relosale) · [Video and publishing](#video-and-publishing) · [Tools and prototypes](#tools-and-prototypes) · [Open source](#open-source)
+[ReloSale](#relosale) · [AdTech](#adtech) · [Tools and prototypes](#tools-and-prototypes) · [Open source](#open-source)
+
+## ReloSale
+
+Finding an apartment in a new country is only half the job. You also need to understand the listing, check who posted it and ask someone local what the neighborhood is like. I built **[ReloSale](https://www.relosale.com/en)** to bring those steps together.
+
+[![ReloSale — an illustrated waterfront connecting the seven countries on the marketplace](assets/relosale.png)](https://www.relosale.com/en)
+
+ReloSale connects buyers, sellers and local businesses across **seven countries** — Turkey, Georgia, the UAE, Serbia, Thailand, Vietnam and Kazakhstan.
+
+- **Find a home.** Someone moving to Tbilisi can browse furnished apartments on a map, compare prices in a familiar currency and get alerts when new listings match a saved search.
+- **Check the seller.** Buyers can read translated listings, filter for sellers who speak their language and check reviews and verification badges before starting a chat.
+- **Get settled.** Once they have the keys, they can find furniture, hire a mover or look for work. On ReloHub, residents share guides, answer questions and review local businesses.
+
+I built ReloSale with **Next.js, TypeScript and PostgreSQL**. It was my first hands-on SEO project. One milestone was reaching **nearly 500 clicks a day from Yandex**.
+
+[Explore the marketplace](https://www.relosale.com/en) · [Browse the community](https://www.relosale.com/en/hub) · [See how it works](https://www.relosale.com/en/how-to-use)
 
 ## AdTech
 
@@ -22,28 +38,11 @@ My agency connects advertisers with ad networks through their **referral program
 
 I built the CRM for my team to track each introduction, from the first conversation to the referral. Managers can see who owns the relationship, review past conversations and export activity reports to Excel.
 
-## ReloSale
-
-[ReloSale](https://www.relosale.com/en) is a marketplace for people moving abroad. Someone arriving in a new country can find a rental, buy furniture and ask local residents for advice. Automatic translations help buyers read listings, and built-in chat lets them contact sellers directly.
-
-I built the marketplace with **Next.js, TypeScript and PostgreSQL**. It was my first hands-on SEO project and reached **nearly 500 daily clicks from Yandex**. The site now covers seven countries.
-
-## Video and publishing
-
-### GenVideo
-
-I built a production workflow for short animated videos, from script and narration to scene assembly and editing. Early on, a character could look different in every shot. I now generate reusable movements with LTX and assemble scenes in Remotion, so I can change the timing of a line without regenerating the entire shot.
-
-### ContentForge
-
-ContentForge turns source material into WordPress articles. It extracts facts, builds an outline and drafts each section. The final checks cover search optimization and originality before publication.
-
-![ContentForge workflow from source material through fact extraction, drafting and editorial checks to WordPress](assets/contentforge.svg)
-
 ## Tools and prototypes
 
 | Project | What it's for |
 | --- | --- |
+| **[ContentForge](assets/contentforge.svg)** | A publishing tool that extracts facts from source material, drafts articles and checks SEO and originality before publishing to WordPress. |
 | **Horizon** | A macOS planner that connects long-term goals to weekly plans. I can put a specific step on the calendar and review progress over time. |
 | **Shtab** | A personal dashboard that turns Markdown notes into a weekly view of projects, goals and recent Git activity. |
 | **Webvisor** | A browser QA tool for recording and replaying user journeys across different screen sizes and languages. |
