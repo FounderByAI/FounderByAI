@@ -2,7 +2,7 @@
 
 **I'm an entrepreneur and AI builder.** I run an advertising agency and founded ReloSale, a marketplace for people moving abroad. I use AI agents for product research, prototyping and code review.
 
-[ReloSale](#relosale) · [AdTech](#adtech) · [Tools and prototypes](#tools-and-prototypes) · [Open source](#open-source)
+[ReloSale](#relosale) · [OpenRTB Inspector](#openrtb-inspector) · [AdTech](#adtech) · [Tools and prototypes](#tools-and-prototypes) · [Open source](#open-source)
 
 ## ReloSale
 
@@ -21,6 +21,12 @@ I built ReloSale with **Next.js, TypeScript and PostgreSQL**. It was my first ha
 [Explore the marketplace](https://www.relosale.com/en) · [Browse the community](https://www.relosale.com/en/hub) · [See how it works](https://www.relosale.com/en/how-to-use)
 
 ## AdTech
+
+### OpenRTB Inspector
+
+Paste a bid request and response to spot mismatched impression IDs, bids below the price floor and late responses. You can also compare two JSON documents field by field. All checks run locally in your browser.
+
+[Try the demo](https://founderbyai.github.io/openrtb-inspector/) · [Source code on GitHub](https://github.com/FounderByAI/openrtb-inspector) · MIT
 
 ### Optimizer
 
