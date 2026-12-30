@@ -43,6 +43,12 @@ ContentForge turns source material into WordPress articles. It extracts facts, b
 
 ## Open source
 
+### CPython
+
+I proposed a fix for [Python's source encoding detection](https://github.com/python/cpython/pull/165081). With a carriage return as the line break, `tokenize.open()` could miss a valid encoding declaration on line two or accept one on line three. My patch checks the first two physical lines and includes regression tests for both cases.
+
+### jc
+
 I submitted four parser improvements to [`jc`](https://github.com/kellyjonbrazil/jc), a Python library that converts command output into structured data.
 
 | Pull request | Problem addressed |
