@@ -2,7 +2,7 @@
 
 **I'm an entrepreneur and AI builder.** I run an advertising agency and founded ReloSale, a marketplace for people moving abroad. I use AI agents for product research, prototyping and code review.
 
-[ReloSale](#relosale) · [OpenRTB Inspector](#openrtb-inspector) · [AdTech](#adtech) · [Tools and prototypes](#tools-and-prototypes) · [Open source](#open-source)
+[ReloSale](#relosale) · [SEO Opportunity Finder](#seo-opportunity-finder) · [OpenRTB Inspector](#openrtb-inspector) · [AdTech](#adtech) · [Tools and prototypes](#tools-and-prototypes) · [Open source](#open-source)
 
 ## ReloSale
 
@@ -20,13 +20,21 @@ I built ReloSale with **Next.js, TypeScript and PostgreSQL**. It was my first ha
 
 [Explore the marketplace](https://www.relosale.com/en) · [Browse the community](https://www.relosale.com/en/hub) · [See how it works](https://www.relosale.com/en/how-to-use)
 
-## AdTech
+## Open-source tools
+
+### SEO Opportunity Finder
+
+Find pages with low click-through rates, rankings close to the top three and traffic declines in Google Search Console or Yandex Webmaster exports. Compare two periods, check which URLs compete for the same query and download a prioritized CSV. Files stay in your browser.
+
+[Try the demo](https://founderbyai.github.io/seo-opportunity-finder/) · [Source code on GitHub](https://github.com/FounderByAI/seo-opportunity-finder) · MIT
 
 ### OpenRTB Inspector
 
 Paste a bid request and response to spot mismatched impression IDs, bids below the price floor and late responses. You can also compare two JSON documents field by field. All checks run locally in your browser.
 
 [Try the demo](https://founderbyai.github.io/openrtb-inspector/) · [Source code on GitHub](https://github.com/FounderByAI/openrtb-inspector) · MIT
+
+## AdTech
 
 ### Optimizer
 
