@@ -1,16 +1,26 @@
 ![Two robotic arms assembling the lime-green FounderByAI mark](assets/workshop.png)
 
-**I came to software through media buying.** I wanted to know which placements were worth paying for, where conversions came from and what changed after a bid adjustment. Those questions still shape the tools I build with AI agents.
+**I'm an entrepreneur and AI builder with a background in media buying.** I run my own advertising agency. My other projects include a marketplace for people moving abroad and tools for producing articles and animated videos.
 
-[Tools for media buyers](#tools-for-media-buyers) · [ReloSale](#relosale) · [Video and publishing](#video-and-publishing) · [Tools and prototypes](#tools-and-prototypes) · [Open source](#open-source)
+[AdTech](#adtech) · [ReloSale](#relosale) · [Video and publishing](#video-and-publishing) · [Tools and prototypes](#tools-and-prototypes) · [Open source](#open-source)
 
-## Tools for media buyers
+## AdTech
 
-| Project | What it does |
-| --- | --- |
-| **Optimizer** | Compares the cost per conversion across placements, suggests bid adjustments against a target CPA and records each change for later review. |
-| **Ad Tracker** | Matches conversion notifications from partners to the original ad clicks so buyers can trace a sale back to its source. |
-| **Agency CRM** | Keeps advertiser contacts, conversations and partner referrals together. Managers can review the team's outreach and export activity reports to Excel. |
+### Optimizer
+
+Optimizer helps advertisers decide where to buy traffic and how much to bid. It supports live campaigns in a business with **over $1 million in turnover**.
+
+A campaign can hit its target cost per acquisition (CPA) while individual placements lose money. Optimizer breaks down the cost per conversion by placement, recommends where to raise or lower bids and logs each change so buyers can check the result.
+
+### Ad Tracker
+
+A **private advertising tracker** for attributing sales and sign-ups to the ads that generated them. It matches each partner's conversion report to the original click, so a media buyer can trace a result back to its campaign and traffic source.
+
+### Agency CRM
+
+My agency connects advertisers with ad networks through their **referral programs**. When a referred advertiser buys traffic, the network pays the agency a commission based on that spend.
+
+I built the CRM for my team to track each introduction, from the first conversation to the referral. Managers can see who owns the relationship, review past conversations and export activity reports to Excel.
 
 ## ReloSale
 
