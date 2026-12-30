@@ -42,6 +42,7 @@ I built the CRM for my team to track each introduction, from the first conversat
 
 | Project | What it's for |
 | --- | --- |
+| **GenVideo** | An AI video generator that turns scripts into short videos, creates voiceovers and edits scenes to match the narration. |
 | **[ContentForge](assets/contentforge.svg)** | A publishing tool that extracts facts from source material, drafts articles and checks SEO and originality before publishing to WordPress. |
 | **Horizon** | A macOS planner that connects long-term goals to weekly plans. I can put a specific step on the calendar and review progress over time. |
 | **Shtab** | A personal dashboard that turns Markdown notes into a weekly view of projects, goals and recent Git activity. |
