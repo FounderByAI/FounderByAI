@@ -4,7 +4,9 @@
 
 I run an advertising agency and build [ReloSale](https://www.relosale.com/en), a marketplace for people moving abroad. I use AI agents to prototype products, test ideas and contribute to open source.
 
-[**Follow me on X**](https://x.com/FounderByAI) · [**Telegram**](https://t.me/FounderByAI) · [ReloSale](#relosale) · [Open source](#open-source) · [AdTech](#adtech)
+I also help developers test community game ports on my own Nintendo Switch.
+
+[**Follow me on X**](https://x.com/FounderByAI) · [**Telegram**](https://t.me/FounderByAI) · [ReloSale](#relosale) · [Open source](#open-source) · [Nintendo Switch](#nintendo-switch-game-ports) · [AdTech](#adtech)
 
 ## Try my tools
 
@@ -29,6 +31,14 @@ A few fixes that made it into other projects:
 - [jc](https://github.com/kellyjonbrazil/jc/pull/1135) — Added support for parsing interrupt counts on ARM systems.
 
 [All merged contributions](https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3AFounderByAI+-user%3AFounderByAI&type=pullrequests) · [All pull requests](https://github.com/search?q=is%3Apr+is%3Apublic+author%3AFounderByAI+-user%3AFounderByAI&type=pullrequests)
+
+## Nintendo Switch game ports
+
+I reproduce bugs, write installation and localization tools, and share screenshots and test results with port maintainers.
+
+- **Quake 4 (openQ4)** — I traced a startup failure to a missing manifest. After restoring it, the game reached the main menu on my Switch. I submitted [setup instructions](https://github.com/VLPLAY-Games/openQ4_S/pull/1), a [localization tool](https://github.com/VLPLAY-Games/openQ4_S/pull/2) and an [installation checker](https://github.com/VLPLAY-Games/openQ4_S/pull/3).
+- **Battlestations: Midway** — I revised the font checks after maintainer feedback, added two regression tests and verified that the importer preserved placeholders across 3,494 strings. [Test results and screenshots](https://github.com/Wivi2013/midway-nx/issues/3)
+- **Need for Speed: ProStreet** — I tested localized menus and voice acting on my Switch. When the maintainer couldn’t find the right version of Title Update 2, I shared [identifiers and checksums from my copy](https://github.com/Wivi2013/prostreet-nx/issues/7#issuecomment-8262593470) along with screenshots from a race.
 
 ## ReloSale
 
