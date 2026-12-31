@@ -1,0 +1,30 @@
+name: Update open source passport
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-passport
+jobs:
+  passport:
+    if: github.repository == 'FounderByAI/FounderByAI' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: FounderByAI/open-source-passport@0f9c7e342885f8c4008e7ebaf8956159943cf77f
+        with:
+          output: assets/passport.svg
+          lang: en
+          pin: ultralytics/ultralytics, pnpm/pnpm, django-import-export/django-import-export
+      - name: Save updated passport
+        run: |
+          git add -- assets/passport.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh open source passport' -- assets/passport.svg
+          git push origin HEAD:main
