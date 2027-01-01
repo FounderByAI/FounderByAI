@@ -29,7 +29,7 @@ vec2 map(vec3 p){vec2 a=vec2(box(p-vec3(0,0,-.9),vec3(6.,6.,.03),0.),10.),b=vec2
  set:t=>({look:1,bg:D,cam:[0,0,6],aim:[0,0,0],zoom:3.6,shift:[0,-.2],floor:-9,gloss:0,lit:.3}),phone:{shift:[.5,-.2],zoom:3.3},
  html:`<h2>See inside</h2><p>Spot what is wrong in an ad bid and its reply.</p><i>OpenRTB Inspector</i>`},
 passport:{box:[[-1,-1,-1],[1,1.02,1]],w:282,h:360,ph:[390,300],frames:84,inv:1,
- glsl:UV+`vec2 map(vec3 p){p.y-=.02;p.xz=R(T*6.2831853-.62)*p.xz;p.z=abs(p.z);float d=smax(cyl(p.xzy,.95,.14,.025),length(p+vec3(0,0,3.3))-3.4,.02);d=smin(d,tor(p-vec3(0,0,.085),.86,.05),.03);d=min(d,smax(d,-tor(p-vec3(0,0,.1),.7,.022),.01));float c=min(cap(p,vec3(-.32,.0,.1),vec3(-.08,-.25,.1),.062),cap(p,vec3(-.08,-.25,.1),vec3(.36,.25,.1),.062));return vec2(smin(d,c,.03),1.);}`,
+ glsl:UV+`vec2 map(vec3 p){p.y-=.02;p.xz=R(T*6.2831853-.62)*p.xz;if(p.z<0.)p.xz=-p.xz; /* same face on both sides */float d=smax(cyl(p.xzy,.95,.14,.025),length(p+vec3(0,0,3.3))-3.4,.02);d=smin(d,tor(p-vec3(0,0,.085),.86,.05),.03);d=min(d,smax(d,-tor(p-vec3(0,0,.1),.7,.022),.01));float c=min(cap(p,vec3(-.32,.0,.1),vec3(-.08,-.25,.1),.062),cap(p,vec3(-.08,-.25,.1),vec3(.36,.25,.1),.062));return vec2(smin(d,c,.03),1.);}`,
  set:t=>({look:0,bg:G,cam:[0,.55,6],aim:[0,0,0],zoom:3,shift:[0,-.19],floor:-1.02,gloss:.35,lit:.5}),phone:{shift:[.55,0],zoom:3.6},
  html:`<h2>Stamped</h2><p>Turn accepted pull requests into passport stamps.</p><i>Open Source Passport</i>`},
 fixes:{box:[[-4.7,-.75,-1.6],[4.7,1,1.6]],w:564,h:360,ph:[390,340],frames:84,

@@ -11,4 +11,4 @@ for(const n of a.length?a:Object.keys(tiles)){const t0=Date.now(),name=n+(phone?
  run('img2webp',['-loop','0','-lossy','-q','68','-m','4','-d','42',...fr,'-o',out+name+'.webp'],{stdio:'ignore'})
  run('cwebp',['-quiet','-q','88',fr[Math.round((tiles[n].still??.2)*N)],'-o',out+name+'-still.webp'])
  fs.rmSync(dir,{recursive:true});console.log(name,`${w}x${h}`,N+'f',((Date.now()-t0)/1000|0)+'s',...['.avif','.webp','-still.webp'].map(e=>(fs.statSync(out+name+e).size/1024|0)+'K'))}
-await b.close();srv.closeAllConnections();srv.close();process.exit()
+await Promise.race([b.close(),new Promise(r=>setTimeout(r,3000))]);process.exit() // Chrome sometimes never confirms that it has closed
