@@ -1,6 +1,4 @@
-# Nintendo
-
-I test community ports on my Nintendo Switch, write tools and share what I find with maintainers.
+<p><a href="#user-content-switch-projects"><picture><source media="(max-width: 640px), (min-width: 768px) and (max-width: 950px)" type="image/heic" srcset="../assets/play-phone.webp" width="100%"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 950px)" type="image/avif" srcset="../assets/play-phone.avif" width="100%"><source media="(max-width: 640px), (min-width: 768px) and (max-width: 950px)" srcset="../assets/play-phone.webp" width="100%"><source type="image/heic" srcset="../assets/play.webp"><source type="image/avif" srcset="../assets/play.avif"><img src="../assets/play.webp" width="100%" align="top" alt="Tested on a real Switch. I play community game ports on my own console, find what breaks and write tools for it."></picture></a></p>
 
 [Switch projects](#switch-projects) · [Tools and code](#tools-and-code) · [Back to my profile](https://github.com/FounderByAI)
 

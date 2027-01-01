@@ -1,6 +1,7 @@
 // Renders the tiles to looping pictures. node render.mjs [phone] [names…]   Needs Chrome, playwright-core, avifenc and img2webp
 import fs from 'node:fs';import http from 'node:http';import os from 'node:os';import path from 'node:path';import{execFileSync as run}from'node:child_process';import{createRequire}from'node:module'
-import{tiles}from'./tiles.mjs'
+import{tiles as home}from'./tiles.mjs';import{nintendo}from'./nintendo.mjs'
+const tiles={...home,...nintendo}
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT||'playwright-core'),here=path.dirname(new URL(import.meta.url).pathname)+'/',out=here+'../assets/',a=process.argv.slice(2),phone=a[0]==='phone'&&!!a.shift(),spp=+(process.env.SPP||360),K=2
 const type={'.mjs':'text/javascript','.html':'text/html','.woff2':'font/woff2'},srv=http.createServer((q,r)=>{const f=path.join(here,q.url.split('?')[0]);if(!f.startsWith(here)||!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',type[path.extname(f)]||'');r.end(fs.readFileSync(f))})
 await new Promise(r=>srv.listen(0,'127.0.0.1',r));const b=await chromium.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']})
