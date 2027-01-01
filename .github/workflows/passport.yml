@@ -19,12 +19,15 @@ jobs:
         with:
           output: assets/passport.svg
           lang: en
-          pin: ultralytics/ultralytics, pnpm/pnpm, django-import-export/django-import-export
+          pin: google/filament, meta/astryx, apache/skywalking, ultralytics/ultralytics, pnpm/pnpm
+      - name: Sync the profile counts with the passport
+        run: node source/contributions.mjs
       - name: Save updated passport
         run: |
-          git add -- assets/passport.svg
+          files=(assets/passport.svg assets/fixes.svg assets/fixes-phone.svg)
+          git add -- "${files[@]}"
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh open source passport' -- assets/passport.svg
+          git commit -m 'Refresh open source passport and profile counts' -- "${files[@]}"
           git push origin HEAD:main

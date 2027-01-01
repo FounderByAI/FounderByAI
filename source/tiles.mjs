@@ -43,12 +43,6 @@ passport:{box:[[-1,-1,-1],[1,1.02,1]],w:282,h:360,ph:[390,300],frames:84,inv:1,
  glsl:UV+`vec2 map(vec3 p){p.y-=.02;p.xz=R(T*6.2831853-.62)*p.xz;if(p.z<0.)p.xz=-p.xz; /* same face on both sides */float d=smax(cyl(p.xzy,.95,.14,.025),length(p+vec3(0,0,3.3))-3.4,.02);d=smin(d,tor(p-vec3(0,0,.085),.86,.05),.03);d=min(d,smax(d,-tor(p-vec3(0,0,.1),.7,.022),.01));float c=min(cap(p,vec3(-.32,.0,.1),vec3(-.08,-.25,.1),.062),cap(p,vec3(-.08,-.25,.1),vec3(.36,.25,.1),.062));return vec2(smin(d,c,.03),1.);}`,
  set:t=>({look:0,bg:G,cam:[0,.55,6],aim:[0,0,0],zoom:3,shift:[0,-.19],floor:-1.02,gloss:.35,lit:.5}),phone:{shift:[.55,0],zoom:3.6},
  html:`<h2>Stamped</h2><p>Turn accepted pull requests into passport stamps.</p><i>Open Source Passport</i>`},
-fixes:{box:[[-4.7,-.75,-1.6],[4.7,1,1.6]],w:564,h:360,ph:[390,340],frames:84,
- glsl:UV+`float arch(float x){return -.42+.95*pow(sin(3.14159265*clamp((x/3.4+.4)/.8,0.,1.)),2.);}
-vec2 pt(float u){float x=mix(-1.7,1.7,u);return vec2(x,arch(x));}
-vec2 map(vec3 p){p.xz=R(-.3)*p.xz;float d=cap(p,vec3(-4.6,-.42,0),vec3(4.6,-.42,0),.085),k=(arch(p.x+.001)-arch(p.x-.001))/.002,b=(length(vec2((p.y-arch(p.x))/sqrt(1.+k*k),p.z))-.085)*.85;d=smin(d,b,.1);d=smin(d,length(p-vec3(pt(.1),0))-.2,.06);d=smin(d,length(p-vec3(pt(.9),0))-.2,.06);float u=.1+.8*(T<.8?smoothstep(0.,.8,T):1.);float s=length(p-vec3(pt(u),0))-.19-(T>.8?.14*sin((T-.8)*15.708):0.);return d<s?vec2(d,1.):vec2(s,9.);}`,
- set:t=>({look:1,bg:D,cam:[.6,.5,6.4],aim:[0,0,0],zoom:3.5,shift:[.3,-.3],floor:-.86,gloss:.6,lit:.35+.3*sin(t)}),phone:{zoom:3,shift:[.1,-.34]},
- html:`<h2>12 fixes merged</h2><p>into eight open-source projects, including Ultralytics and pnpm.</p><i>See the pull requests</i>`},
 games:{box:[[-1.75,-1,-1.1],[1.75,1,1.1]],w:423,h:340,ph:[390,300],frames:84,tex:1,
  glsl:`vec3 tilt(vec3 p){p.y-=.06+.04*sin(T*6.2831853);p.xz=R(-.5+.14*sin(T*6.2831853))*p.xz;p.yz=R(.3)*p.yz;return p;}
 vec2 uvOf(vec3 p){vec3 q=tilt(p);return vec2(q.x/1.9+.5,q.y/1.06+.5);}

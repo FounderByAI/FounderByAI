@@ -29,7 +29,7 @@ I built ReloSale with **Next.js, TypeScript and PostgreSQL**. It was my first ha
 | [OpenRTB Inspector](https://founderbyai.github.io/openrtb-inspector/) | Compare bid requests and responses to spot mismatched IDs, low bids and late replies. | [Source](https://github.com/FounderByAI/openrtb-inspector) |
 | [Issue Birthday](https://founderbyai.github.io/issue-birthday/) | Make a birthday card for a GitHub issue that’s still open. | [Source](https://github.com/FounderByAI/issue-birthday) |
 
-## Open source
+## More open-source work
 
 [![My Open Source Passport showing merged contributions to public projects](assets/passport.svg)](https://founderbyai.github.io/open-source-passport/)
 
