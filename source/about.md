@@ -1,0 +1,82 @@
+I run an advertising agency and build [ReloSale](https://www.relosale.com/en), a marketplace for people moving abroad. I use AI agents to prototype products, test ideas and contribute to open source.
+
+I also help developers test community game ports on my own Nintendo Switch.
+
+## Try my tools
+
+| Live demo | What you can do | Code |
+| --- | --- | --- |
+| [Open Source Passport](https://founderbyai.github.io/open-source-passport/) | Turn merged pull requests into passport stamps and check which release includes a change. | [Source](https://github.com/FounderByAI/open-source-passport) |
+| [SEO Opportunity Finder](https://founderbyai.github.io/seo-opportunity-finder/) | Find pages that could earn more clicks from Google or Yandex using your own search reports. | [Source](https://github.com/FounderByAI/seo-opportunity-finder) |
+| [OpenRTB Simulator](https://founderbyai.github.io/openrtb-simulator/) | Replay an ad auction and see how a 30 ms change in the deadline can change the winner. | [Source](https://github.com/FounderByAI/openrtb-simulator) |
+| [KeyProof](https://founderbyai.github.io/keyproof/) | Test how a keyboard shortcut behaves across 24 Windows keyboard layouts. | [Source](https://github.com/FounderByAI/keyproof) |
+| [OpenRTB Inspector](https://founderbyai.github.io/openrtb-inspector/) | Compare bid requests and responses to spot mismatched IDs, low bids and late replies. | [Source](https://github.com/FounderByAI/openrtb-inspector) |
+| [Issue Birthday](https://founderbyai.github.io/issue-birthday/) | Make a birthday card for a GitHub issue that’s still open. | [Source](https://github.com/FounderByAI/issue-birthday) |
+
+## ReloSale
+
+Finding an apartment in a new country is only half the job. You also need to understand the listing, check who posted it and ask someone local what the neighborhood is like. I built **[ReloSale](https://www.relosale.com/en)** to bring those steps together.
+
+[![ReloSale marketplace with search and six listing categories](assets/relosale-marketplace.svg)](https://www.relosale.com/en)
+
+ReloSale connects buyers, sellers and local businesses across **seven countries** — Turkey, Georgia, the UAE, Serbia, Thailand, Vietnam and Kazakhstan.
+
+- **Find a home.** Someone moving to Tbilisi can browse furnished apartments on a map, compare prices in a familiar currency and get alerts when new listings match a saved search.
+- **Check the seller.** Buyers can read translated listings, filter for sellers who speak their language and check reviews and verification badges before starting a chat.
+- **Get settled.** Once they have the keys, they can find furniture, hire a mover or look for work. On ReloHub, residents share guides, answer questions and review local businesses.
+
+I built ReloSale with **Next.js, TypeScript and PostgreSQL**. It was my first hands-on SEO project. One milestone was reaching **nearly 500 clicks a day from Yandex**.
+
+[Explore the marketplace](https://www.relosale.com/en) · [Browse the community](https://www.relosale.com/en/hub) · [See how it works](https://www.relosale.com/en/how-to-use)
+
+## Open source
+
+[![My Open Source Passport showing merged contributions to public projects](assets/passport.svg)](https://founderbyai.github.io/open-source-passport/)
+
+A few fixes that made it into other projects:
+
+- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics/pull/28094) — Kept row labels intact when an object class was named `Predicted`.
+- [pnpm](https://github.com/pnpm/pnpm/pull/19464) — Stopped the installer from reading an outdated version from a disabled lockfile.
+- [django-import-export](https://github.com/django-import-export/django-import-export/pull/2279) — Fixed how dates and errors were imported from Excel files.
+- [jc](https://github.com/kellyjonbrazil/jc/pull/1135) — Added support for parsing interrupt counts on ARM systems.
+
+[All merged contributions](https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3AFounderByAI+-user%3AFounderByAI&type=pullrequests) · [All pull requests](https://github.com/search?q=is%3Apr+is%3Apublic+author%3AFounderByAI+-user%3AFounderByAI&type=pullrequests)
+
+## Nintendo Switch game ports
+
+I reproduce bugs, write installation and localization tools, and share screenshots and test results with port maintainers.
+
+- **Quake 4 (openQ4)** — I traced a startup failure to a missing manifest. After restoring it, the game reached the main menu on my Switch. I submitted [setup instructions](https://github.com/VLPLAY-Games/openQ4_S/pull/1), a [localization tool](https://github.com/VLPLAY-Games/openQ4_S/pull/2) and an [installation checker](https://github.com/VLPLAY-Games/openQ4_S/pull/3).
+- **Battlestations: Midway** — I revised the font checks after maintainer feedback, added two regression tests and verified that the importer preserved placeholders across 3,494 strings. [Test results and screenshots](https://github.com/Wivi2013/midway-nx/issues/3)
+- **Need for Speed: ProStreet** — I tested localized menus and voice acting on my Switch. When the maintainer couldn’t find the right version of Title Update 2, I shared [identifiers and checksums from my copy](https://github.com/Wivi2013/prostreet-nx/issues/7#issuecomment-8262593470) along with screenshots from a race.
+
+## AdTech
+
+### Optimizer
+
+Optimizer helps advertisers decide where to buy traffic and how much to bid. It supports live campaigns in a business with **over $1 million in turnover**.
+
+A campaign can hit its target cost per acquisition (CPA) while individual placements lose money. Optimizer breaks down the cost per conversion by placement, recommends where to raise or lower bids and logs each change so buyers can check the result.
+
+### Ad Tracker
+
+A **private advertising tracker** for attributing sales and sign-ups to the ads that generated them. It matches each partner's conversion report to the original click, so a media buyer can trace a result back to its campaign and traffic source.
+
+### Agency CRM
+
+My agency connects advertisers with ad networks through their **referral programs**. When a referred advertiser buys traffic, the network pays the agency a commission based on that spend.
+
+I built the CRM for my team to track each introduction, from the first conversation to the referral. Managers can see who owns the relationship, review past conversations and export activity reports to Excel.
+
+## Tools and prototypes
+
+| Project | What it's for |
+| --- | --- |
+| **GenVideo** | An AI video generator that turns scripts into short videos, creates voiceovers and edits scenes to match the narration. |
+| **ContentForge** | A publishing tool that extracts facts from source material, drafts articles and checks SEO and originality before publishing to WordPress. |
+| **Horizon** | A macOS planner that connects long-term goals to weekly plans. I can put a specific step on the calendar and review progress over time. |
+| **Shtab** | A personal dashboard that turns Markdown notes into a weekly view of projects, goals and recent Git activity. |
+| **Webvisor** | A browser QA tool for recording and replaying user journeys across different screen sizes and languages. |
+| **MobiLab** | An Android testing prototype that gives each test profile its own emulator, making it easier to reproduce a bug in isolation. |
+| **Tunnel** | A Windows app for working with AI agents. Each conversation has its own workspace for files, code and results. |
+| **Lure a Dinosaur** | A Roblox game concept. Players use food to lure dinosaurs back to a nursery and gradually fill an island field guide. |

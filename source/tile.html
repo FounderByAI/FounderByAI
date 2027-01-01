@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Geist;font-weight:400;src:url(fonts/geist-400.woff2)}@font-face{font-family:Geist;font-weight:500;src:url(fonts/geist-500.woff2)}@font-face{font-family:Geist;font-weight:600;src:url(fonts/geist-600.woff2)}
+*{margin:0;box-sizing:border-box}html,body{background:transparent}#t{position:absolute;inset:6px;border-radius:24px;overflow:hidden;font-family:Geist;color:#f6f7f4;-webkit-font-smoothing:antialiased}
+canvas{position:absolute;inset:0;width:100%;height:100%}#w{position:absolute;inset:0;padding:24px 26px;display:flex;flex-direction:column}
+h1{font-weight:600;font-size:66px;line-height:.98;letter-spacing:-.05em;text-wrap:balance}h2{font-weight:600;font-size:34px;line-height:1;letter-spacing:-.045em}
+p{font-size:16px;line-height:1.35;letter-spacing:-.012em;margin-top:10px;color:#a9ada5;font-weight:500;text-wrap:pretty}i{font-style:normal;font-weight:600;font-size:15px;letter-spacing:-.015em;margin-top:auto;display:flex;align-items:center;gap:6px}
+i::after{content:"";width:17px;height:17px;background:currentColor;clip-path:path("M5.200 3.200H13.800V11.800H11.800V6.620L4.600 13.800L3.200 12.400L10.380 5.200H5.200Z")}
+#t.light{color:#0c0d0b}.light p{color:#4f534c}#t.lime{color:#0c0d0b}.lime p{color:#25330a}
+#t.keyproof #w{background:linear-gradient(#0c0d0cf2 12%,#0c0d0c00 46%,#0c0d0c00 78%,#0c0d0ce0)}.hero #w{padding:44px 46px}.hero h1{max-width:470px}.hero p{font-size:21px;margin-top:auto;color:#c6cac1}.relosale h2,.fixes h2{font-size:46px}.relosale p,.fixes p{font-size:18px;max-width:330px}
+.follow #w{padding:34px 40px}.follow h2{font-size:46px;max-width:470px}.follow i{font-size:18px}
+.phone #w{padding:22px 24px}.phone h2{font-size:36px}.phone p{font-size:17px;max-width:200px}.phone i{font-size:16px}.phone.hero h1{font-size:52px}.phone.hero p,.phone.relosale p,.phone.fixes p{max-width:300px;font-size:18px}#t.phone.hero #w{background:linear-gradient(#0c0d0c00 76%,#0c0d0cd0 92%)}.phone.follow h2{font-size:34px;max-width:230px}
+</style><div id="t"><canvas></canvas><div id="w"></div></div><script type="module">
+import{studio}from'./studio.mjs';import{tiles,pictures}from'./tiles.mjs'
+const q=new URLSearchParams(location.search),n=q.get('n'),phone=q.has('phone'),k=+q.get('k')||2,t=tiles[n],[w,h]=phone?t.ph:[t.w,t.h],c=document.querySelector('canvas'),box=document.getElementById('t')
+c.width=(w-12)*k;c.height=(h-12)*k;const s0=t.set(0);box.className=n+(phone?' phone':'')+(s0.look===0?(t.inv?' lime':' light'):'');document.getElementById('w').innerHTML=t.html
+const s=studio(c,t.glsl);if(t.tex){const p=document.createElement('canvas');pictures[n](p);s.texture(p)}
+await document.fonts.ready;window.size=[w,h];window.frames_=t.frames;window.shot=(u,spp)=>s.draw({scene:0,lo:t.box[0],hi:t.box[1],...t.set(u),...(phone?t.phone:{})},u,spp);window.ready=1
+</script>
