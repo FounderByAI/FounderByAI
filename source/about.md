@@ -44,7 +44,7 @@ A few fixes that made it into other projects:
 
 ## Nintendo Switch game ports
 
-I reproduce bugs, write installation and localization tools, and share screenshots and test results with port maintainers.
+[Explore my Nintendo work](https://github.com/FounderByAI/FounderByAI/tree/main/nintendo) for tools, setup guides, screenshots and discussions, including Beyond Good & Evil.
 
 - **Quake 4 (openQ4)** — I traced a startup failure to a missing manifest. After restoring it, the game reached the main menu on my Switch. I submitted [setup instructions](https://github.com/VLPLAY-Games/openQ4_S/pull/1), a [localization tool](https://github.com/VLPLAY-Games/openQ4_S/pull/2) and an [installation checker](https://github.com/VLPLAY-Games/openQ4_S/pull/3).
 - **Battlestations: Midway** — I revised the font checks after maintainer feedback, added two regression tests and verified that the importer preserved placeholders across 3,494 strings. [Test results and screenshots](https://github.com/Wivi2013/midway-nx/issues/3)
