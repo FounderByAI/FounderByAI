@@ -2,17 +2,6 @@ I run an advertising agency and build [ReloSale](https://www.relosale.com/en), a
 
 I also help developers test community game ports on my own Nintendo Switch.
 
-## Try my tools
-
-| Live demo | What you can do | Code |
-| --- | --- | --- |
-| [Open Source Passport](https://founderbyai.github.io/open-source-passport/) | Turn merged pull requests into passport stamps and check which release includes a change. | [Source](https://github.com/FounderByAI/open-source-passport) |
-| [SEO Opportunity Finder](https://founderbyai.github.io/seo-opportunity-finder/) | Find pages that could earn more clicks from Google or Yandex using your own search reports. | [Source](https://github.com/FounderByAI/seo-opportunity-finder) |
-| [OpenRTB Simulator](https://founderbyai.github.io/openrtb-simulator/) | Replay an ad auction and see how a 30 ms change in the deadline can change the winner. | [Source](https://github.com/FounderByAI/openrtb-simulator) |
-| [KeyProof](https://founderbyai.github.io/keyproof/) | Test how a keyboard shortcut behaves across 24 Windows keyboard layouts. | [Source](https://github.com/FounderByAI/keyproof) |
-| [OpenRTB Inspector](https://founderbyai.github.io/openrtb-inspector/) | Compare bid requests and responses to spot mismatched IDs, low bids and late replies. | [Source](https://github.com/FounderByAI/openrtb-inspector) |
-| [Issue Birthday](https://founderbyai.github.io/issue-birthday/) | Make a birthday card for a GitHub issue that’s still open. | [Source](https://github.com/FounderByAI/issue-birthday) |
-
 ## ReloSale
 
 Finding an apartment in a new country is only half the job. You also need to understand the listing, check who posted it and ask someone local what the neighborhood is like. I built **[ReloSale](https://www.relosale.com/en)** to bring those steps together.
@@ -28,6 +17,17 @@ ReloSale connects buyers, sellers and local businesses across **seven countries*
 I built ReloSale with **Next.js, TypeScript and PostgreSQL**. It was my first hands-on SEO project. One milestone was reaching **nearly 500 clicks a day from Yandex**.
 
 [Explore the marketplace](https://www.relosale.com/en) · [Browse the community](https://www.relosale.com/en/hub) · [See how it works](https://www.relosale.com/en/how-to-use)
+
+## Try my tools
+
+| Live demo | What you can do | Code |
+| --- | --- | --- |
+| [Open Source Passport](https://founderbyai.github.io/open-source-passport/) | Turn merged pull requests into passport stamps and check which release includes a change. | [Source](https://github.com/FounderByAI/open-source-passport) |
+| [SEO Opportunity Finder](https://founderbyai.github.io/seo-opportunity-finder/) | Find pages that could earn more clicks from Google or Yandex using your own search reports. | [Source](https://github.com/FounderByAI/seo-opportunity-finder) |
+| [OpenRTB Simulator](https://founderbyai.github.io/openrtb-simulator/) | Replay an ad auction and see how a 30 ms change in the deadline can change the winner. | [Source](https://github.com/FounderByAI/openrtb-simulator) |
+| [KeyProof](https://founderbyai.github.io/keyproof/) | Test how a keyboard shortcut behaves across 24 Windows keyboard layouts. | [Source](https://github.com/FounderByAI/keyproof) |
+| [OpenRTB Inspector](https://founderbyai.github.io/openrtb-inspector/) | Compare bid requests and responses to spot mismatched IDs, low bids and late replies. | [Source](https://github.com/FounderByAI/openrtb-inspector) |
+| [Issue Birthday](https://founderbyai.github.io/issue-birthday/) | Make a birthday card for a GitHub issue that’s still open. | [Source](https://github.com/FounderByAI/issue-birthday) |
 
 ## Open source
 
@@ -50,23 +50,9 @@ I reproduce bugs, write installation and localization tools, and share screensho
 - **Battlestations: Midway** — I revised the font checks after maintainer feedback, added two regression tests and verified that the importer preserved placeholders across 3,494 strings. [Test results and screenshots](https://github.com/Wivi2013/midway-nx/issues/3)
 - **Need for Speed: ProStreet** — I tested localized menus and voice acting on my Switch. When the maintainer couldn’t find the right version of Title Update 2, I shared [identifiers and checksums from my copy](https://github.com/Wivi2013/prostreet-nx/issues/7#issuecomment-8262593470) along with screenshots from a race.
 
-## AdTech
-
-### Optimizer
-
-Optimizer helps advertisers decide where to buy traffic and how much to bid. It supports live campaigns in a business with **over $1 million in turnover**.
-
-A campaign can hit its target cost per acquisition (CPA) while individual placements lose money. Optimizer breaks down the cost per conversion by placement, recommends where to raise or lower bids and logs each change so buyers can check the result.
-
-### Ad Tracker
+## Ad Tracker
 
 A **private advertising tracker** for attributing sales and sign-ups to the ads that generated them. It matches each partner's conversion report to the original click, so a media buyer can trace a result back to its campaign and traffic source.
-
-### Agency CRM
-
-My agency connects advertisers with ad networks through their **referral programs**. When a referred advertiser buys traffic, the network pays the agency a commission based on that spend.
-
-I built the CRM for my team to track each introduction, from the first conversation to the referral. Managers can see who owns the relationship, review past conversations and export activity reports to Excel.
 
 ## Tools and prototypes
 

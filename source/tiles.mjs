@@ -11,6 +11,17 @@ relosale:{box:[[-4.5,-1.05,-.5],[4.5,.1,.5]],w:564,h:380,ph:[390,330],frames:84,
 vec2 map(vec3 p){p.y+=.5;float i=clamp(round(p.x/1.3),-3.,3.);vec3 q=p;q.x-=i*1.3;q.y-=.0;float on=abs(floor(T*7.+.001)-(i+3.))<.5?1.:0.;vec2 a=vec2(house(q),on>.5?1.:4.),b=vec2(box(q-vec3(0,-.27,.43),vec3(.115,.225,.016),.01),on>.5?9.:2.);return a.x<b.x?a:b;}`,
  set:t=>({look:0,bg:L,cam:[5.2,.75,6.4],aim:[.25,-.62,0],zoom:3.1,shift:[.1,-.3],floor:-1,gloss:.3,ap:.07,lit:.2}),phone:{},
  html:`<h2>ReloSale</h2><p>Homes, jobs and local services in seven countries, for people who move abroad.</p><i>relosale.com</i>`},
+optimizer:{box:[[-5,-.45,-5],[5,.5,5]],w:282,h:380,ph:[390,330],frames:84,
+ glsl:UV+`vec2 map(vec3 p){float i=clamp(round(p.x/.66),-6.,6.),d=.018*(i+3.),z=-float[13](.3,-.5,.6,-.35,.55,-.62,.3,.85,-.55,.6,-.3,.5,-.4)[int(i)+6]*smoothstep(.04+d,.34+d,T)*smoothstep(.98,.68,T);vec3 q=p;q.x-=i*.66;
+ float s=smax(p.y,-box(q,vec3(.05,.12,1.35),.02),.012);vec2 a=vec2(s,8.);float l=box(q-vec3(0,-.06,.5*(1.32+z)),vec3(.034,.03,.5*(1.32-z)),.01);if(l<a.x)a=vec2(l,9.);
+ vec3 c=q-vec3(0,.19,z);float k=smax(box(c,vec3(.2,.17,.34),.05),-cyl((c-vec3(0,.62,0)).yxz,.5,1.,0.),.03);if(k<a.x)a=vec2(k,1.);float m=box(c-vec3(0,.118,0),vec3(.2,.012,.022),.004);if(m<a.x)a=vec2(m,9.);a.x=min(a.x*.9,max(.06,.4-abs(q.x)));return a;}`,
+ set:t=>({look:1,bg:D,cam:[1.9,4.2,3.5],aim:[0,0,0],zoom:3.2,shift:[.06,-.42],floor:-.5,gloss:.1,ap:.07,lit:.3+.25*sin(t)}),phone:{shift:[.3,-.57],zoom:3.1},
+ html:`<h2>Optimizer</h2><p>Shows where to raise an ad bid and where to cut it.</p><i>Live in a $1M+ business</i>`},
+crm:{box:[[-2.1,-1.02,-.6],[2.1,.7,.6]],w:564,h:380,ph:[390,330],frames:60,
+ glsl:UV+`vec2 map(vec3 p){vec3 q=vec3(p.xy,abs(p.z));vec2 a=vec2(length(vec2(box2(q.xy-vec2(0,-.55),vec2(1.3,1.17),.22),q.z-.5))-.042,1.);
+ for(int k=0;k<5;k++){float x=(float(k)-2.)*.43,w=sin(T*6.2831853),g=k==0?-.64*max(0.,w):k==4?.64*max(0.,-w):0.;vec3 b=vec3(x+1.2*sin(g),.62-1.2*cos(g),0);float d=length(q-b)-.212;if(d<a.x)a=vec2(d,k==4?5.:1.);d=cap(q,b,vec3(x,.62,.5),.009);if(d<a.x)a=vec2(d,4.);}return a;}`,
+ set:t=>({look:1,bg:D,cam:[2.3,.55,6],aim:[0,-.2,0],zoom:3.4,shift:[.52,-.33],floor:-1,gloss:.5,lit:.5}),phone:{zoom:2.75,shift:[.24,-.3]},
+ html:`<h2>Agency CRM</h2><p>Takes an introduction from the first conversation to the commission.</p><i>My agency earns with it</i>`},
 auction:{box:[[-1.12,-1.05,-1],[1.12,1.15,1]],w:282,h:380,ph:[390,300],frames:72,inv:1,
  glsl:UV+`vec2 map(vec3 p){p.y-=.05;p.xz=R(-.55)*p.xz;p.yz=R(.12)*p.yz;float d=tor(p,.86,.17),a1=smoothstep(0.,.62,T)*6.2831853,a0=smoothstep(.38,1.,T)*6.2831853,mid=.5*(a0+a1),a=atan(p.x,p.y)-mid;a-=6.2831853*round(a/6.2831853);float m=mid+clamp(a,-.5*(a1-a0),.5*(a1-a0));vec3 c=vec3(sin(m)*.86,cos(m)*.86,0);float e=length(p-c)-.205;return d<e?vec2(d,2.):vec2(e,1.);}`,
  set:t=>({look:0,bg:G,cam:[0,.5,6],aim:[0,0,0],zoom:3,shift:[0,-.2],floor:-1.05,gloss:.3,lit:.3}),phone:{shift:[.6,0],zoom:3.5},

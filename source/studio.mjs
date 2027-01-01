@@ -51,12 +51,12 @@ void main(){
  for(int b=0;b<7;b++){
   float tf=rd.y<0.&&!inside?(floorY-ro.y)/rd.y:-1.;vec2 h=march(ro,rd,tf>0.?tf:14.,inside?-1.:1.);
   if(h.x<0.){if(tf>0.){vec3 p=ro+rd*tf;float fr=gloss*mix(.35,1.,pow(1.+rd.y,4.));
-    if(primary&&rnd()<fr){ro=p;rd=rough(reflect(rd,vec3(0,1,0)),.03);vec2 k=march(ro,rd,12.,1.);if(k.x<0.){col+=th*bg;break;}ro+=rd*k.x;rd=rd;vec3 n=nrm(ro);int m=int(k.y+.5);if(m==9){col+=th*LIME*1.6;break;}if(m==1){rd=reflect(rd,n);th*=.9;}else{th*=m==3?LIME:m==4?vec3(.8):vec3(.03);rd=cosdir(n);}ro+=n*.003;primary=false;continue;}
-    vec3 dd=cosdir(vec3(0,1,0));vec2 k=march(p+vec3(0,.002,0),dd,3.5,1.);float q=k.x<0.?1.:smoothstep(.0,3.5,k.x)*.8;if(k.x>0.&&int(k.y+.5)==9)col+=th*LIME*.9;if(!primary&&look==1)col+=th*LIME*.3*exp(-dot(p.xz-vec2(.8,1.),p.xz-vec2(.8,1.))*.35);col+=th*bg*q;break;}
+    if(primary&&rnd()<fr){ro=p;rd=rough(reflect(rd,vec3(0,1,0)),.03);vec2 k=march(ro,rd,12.,1.);if(k.x<0.){col+=th*bg;break;}ro+=rd*k.x;rd=rd;vec3 n=nrm(ro);int m=int(k.y+.5);if(m==9||m==5){col+=th*LIME*(m==9?1.6:.7);break;}if(m==1){rd=reflect(rd,n);th*=.9;}else{th*=m==3?LIME:m==4?vec3(.8):vec3(.03);rd=cosdir(n);}ro+=n*.003;primary=false;continue;}
+    vec3 dd=cosdir(vec3(0,1,0));vec2 k=march(p+vec3(0,.002,0),dd,3.5,1.);float q=k.x<0.?1.:smoothstep(.0,3.5,k.x)*.8;if(k.x>0.&&(int(k.y+.5)==9||int(k.y+.5)==5))col+=th*LIME*.9;if(!primary&&look==1)col+=th*LIME*.3*exp(-dot(p.xz-vec2(.8,1.),p.xz-vec2(.8,1.))*.35);col+=th*bg*q;break;}
    col+=th*(primary?bg:env(rd));break;}
   vec3 p=ro+rd*h.x,n=nrm(p);int m=int(h.y+.5);primary=false;
   if(m==9){col+=th*LIME*1.7;break;}if(m==10){col+=th*texture(tex,uvOf(p)).rgb*1.3;break;}
-  if(m==1||m==5){float c=1.-abs(dot(n,rd));vec3 F=mix(m==5?LIME*.9:vec3(.93,.94,.95),vec3(1),pow(c,5.));th*=F;rd=rough(reflect(rd,n),m==5?.1:.012);ro=p+n*.003;continue;}
+  if(m==1||m==5){if(m==5)col+=th*LIME*.5;float c=1.-abs(dot(n,rd));vec3 F=mix(m==5?LIME*.9:vec3(.93,.94,.95),vec3(1),pow(c,5.));th*=F;rd=rough(reflect(rd,n),m==5?.1:.012);ro=p+n*.003;continue;}
   if(m==6){float io=inside?1.24:1./1.24;vec3 N=inside?-n:n;float c=-dot(rd,N),f0=.034,F=f0+(1.-f0)*pow(1.-c,5.);vec3 q=refract(rd,N,io);if(inside&&length(q)<.1)break;if(!inside&&rnd()<F){rd=reflect(rd,N);ro=p+N*.003;th*=.45;}else{rd=q;ro=p-N*.003;inside=!inside;th*=1.16;}continue;}
   float c=1.-max(0.,-dot(n,rd)),F=.045+.955*pow(c,5.);if(rnd()<F){rd=rough(reflect(rd,n),m==4?.16:m==8?.34:.02);ro=p+n*.003;continue;}
   vec3 al=m==3?vec3(.42,.95,.012):m==4?vec3(.84):m==2?vec3(.012):m==8?vec3(.02):m==7?texture(tex,uvOf(p)).rgb:vec3(.05);if(m==7){col+=th*al;break;}
