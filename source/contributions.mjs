@@ -1,6 +1,8 @@
 // Profile graphics. Run after the passport job to reuse its verified public totals.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+
+import { groups, collectGroups, indexPage } from './groups.mjs'
 
 const asset = name => new URL('../assets/' + name, import.meta.url)
 const chrome = ['#191c17','#aaaead','#fcfffc','#717470','#171a16','#030403','#878c84','#fff','#373932']
@@ -19,8 +21,8 @@ const hash='<g class="float"><g transform="rotate(-12) skewX(-12)">'+
   rails+'<g transform="rotate(90)">'+rails+'</g></g>'+disc(0,0,17,'lime')+'</g>'
 
 export const highlights = {
- filament: {title:'Google',project:'Filament',lines:['I fixed a rotation','glitch in 3D','animations.'],action:'Merged · #11023',art:gyro,bg:'#aff51b',href:'https://github.com/google/filament/pull/11023'},
- astryx: {title:'Meta',project:'Astryx',lines:['I removed stray','hash marks from','headings.'],action:'Merged · #15772',art:hash,bg:'#111210',href:'https://github.com/meta/astryx/pull/15772'}
+ google:{...groups.google,project:'Open Source',lines:['Contributor'],action:'View contributions',art:gyro,bg:'#aff51b',href:'https://github.com/FounderByAI/FounderByAI/tree/main/google'},
+ meta:{...groups.meta,project:'Open Source',lines:['Contributor'],action:'View contributions',art:hash,bg:'#111210',href:'https://github.com/FounderByAI/FounderByAI/tree/main/meta'}
 }
 export function totals(s) {
  const m=s.match(/aria-label="FounderByAI · ([\d,]+) merged PRs · ([\d,]+) projects"/)
@@ -29,7 +31,7 @@ export function totals(s) {
 }
 function svg({title,project,lines,art,bg,action},width,height,heading,scale=1) {
  const dark=bg==='#111210',ink=dark?'#f6f7f4':'#0c0d0b',sub=dark?'#b4b8af':bg==='#aff51b'?'#243308':'#50524d'
- const arrow=width-41, foot=height-31, lineY=project?148:heading+39
+ const arrow=width-41, foot=height-31, lineY=project?150:heading+39
  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title} ${project||''}. ${lines.join(' ')} ${action}">
 <defs>
 <linearGradient id="bar" x2="1" y2=".1">${stops(chrome)}</linearGradient>
@@ -53,8 +55,8 @@ text{font-family:Geist,Arial,sans-serif;fill:${ink};font-weight:600;letter-spaci
 <g transform="translate(${project?width-115:width/2} ${project?163:height-132}) scale(${scale})">
 <ellipse cy="${project?112:91}" rx="117" ry="10" opacity=".36" fill="url(#shadow)"/>${art}</g>
 <text x="30" y="${heading+24}" style="letter-spacing:-.045em;font-size:${heading}px">${title}</text>
-${project?`<text x="32" y="130" font-size="24">${project}</text>`:''}
-${lines.map((l,i)=>`<text x="31" y="${lineY+12+i*22}" style="fill:${sub};font-size:${width>350?18:16}px;font-weight:500">${l}</text>`).join('')}
+${project?`<text x="32" y="135" font-size="25">${project}</text>`:''}
+${lines.map((l,i)=>`<text x="31" y="${lineY+12+i*22}" style="fill:${project?ink:sub};font-size:${project?25:18}px;font-weight:${project?600:500}">${l}</text>`).join('')}
 <text x="31" y="${foot}" font-size="16">${action}</text>
 <path d="M${arrow} ${foot}l11 -11m-10 0h10v10" fill="none" stroke="${ink}" stroke-width="2.1"/>
 </g></svg>\n`
@@ -67,14 +69,21 @@ function metrics([prs,projects],phone){
  return svg({title:prs+' PRs merged',lines:['Across '+projects+' open-source projects,','including Google Filament and','Meta Astryx.'],action:'See the pull requests',art,bg:'#111210'},phone?390:564,phone?340:360,phone?36:46,phone ? .94 : 1.15)
 }
 
-if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+export async function build(request=fetch){
  const counts=totals(readFileSync(asset('passport.svg'),'utf8'))
+ const current=await collectGroups(request)
  for(const phone of [false,true]){
    const suffix=phone?'-phone.svg':'.svg'
    writeFileSync(asset('fixes'+suffix),metrics(counts,phone))
-   if(process.argv.includes('--all')){
-     for(const [name,card] of Object.entries(highlights))
-       writeFileSync(asset(name+suffix),svg(card,phone?390:423,310,64,phone ? .85 : 1))
+   for(const [key,card] of Object.entries(highlights)){
+     writeFileSync(asset(key+suffix),svg(card,phone?390:423,310,64,phone ? .85 : 1))
    }
  }
+ for(const key of Object.keys(highlights)){
+   const notes=readFileSync(new URL('./'+key+'.md',import.meta.url),'utf8')
+   const dir=new URL('../'+key+'/',import.meta.url)
+   mkdirSync(dir,{recursive:true})
+   writeFileSync(new URL('README.md',dir),indexPage(key,current[key],notes))
+ }
 }
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) await build()

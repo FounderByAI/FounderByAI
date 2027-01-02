@@ -20,14 +20,16 @@ jobs:
           output: assets/passport.svg
           lang: en
           pin: google/filament, meta/astryx, apache/skywalking, ultralytics/ultralytics, pnpm/pnpm
-      - name: Sync the profile counts with the passport
+      - name: Refresh Google and Meta indexes and profile cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node source/contributions.mjs
       - name: Save updated passport
         run: |
-          files=(assets/passport.svg assets/fixes.svg assets/fixes-phone.svg)
+          files=(assets/passport.svg assets/{fixes,google,meta}{,-phone}.svg {google,meta}/README.md)
           git add -- "${files[@]}"
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh open source passport and profile counts' -- "${files[@]}"
+          git commit -m 'Refresh open source passport, indexes and profile counts' -- "${files[@]}"
           git push origin HEAD:main

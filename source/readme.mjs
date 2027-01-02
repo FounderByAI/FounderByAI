@@ -12,8 +12,8 @@ const read=f=>fs.readFileSync(new URL(f,import.meta.url),'utf8').trim()
 function graphic(name,width,url,alt){
  return `<a href="${url}"><picture><source media="${small}" srcset="assets/${name}-phone.svg" width="100%"><img src="assets/${name}.svg" width="${width}" align="top" alt="${alt}"></picture></a>`
 }
-const cards=Object.entries(highlights).map(([name,card])=>graphic(name,'50%',card.href,[card.title,card.project,card.lines.join(' '),card.action].join(' · '))).join('')
-const stats=graphic('fixes','66.66%',links.fixes,'Merged pull requests across open-source projects including Google Filament and Meta Astryx')
+const cards=Object.entries(highlights).map(([name,card])=>graphic(name,'50%',card.href,card.title+' · Open Source Contributor · View contributions')).join('')
+const stats=graphic('fixes','66.66%',links.fixes,'Merged pull requests across open-source projects including Google and Meta projects')
 const home=Object.entries(tiles).map(([key,tile])=>{
  const picture=pic(key,tile,links,'assets/')
  return picture+(key==='hero'?cards:key==='passport'?stats:'')
