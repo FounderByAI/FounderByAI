@@ -9,6 +9,7 @@ My open-source contributions to projects in the Google ecosystem.
 | Project | Pull request |
 | --- | --- |
 | **Filament** | [#11023](https://github.com/google/filament/pull/11023) · Keep a 3D object from snapping to zero rotation between identical poses |
+| **SentencePiece** | [#1453](https://github.com/google/sentencepiece/pull/1453) · Handle missing values and reject unsupported collections in Python trainer options |
 
 [Romain Guy approved the Filament fix](https://github.com/google/filament/pull/11023#pullrequestreview-6581275993). I added a regression test for two keyframes that represent the same rotation but use opposite quaternion signs.
 
@@ -37,7 +38,6 @@ My open-source contributions to projects in the Google ecosystem.
 | Project | Pull request |
 | --- | --- |
 | **SentencePiece** | [#1452](https://github.com/google/sentencepiece/pull/1452) · Train with normalization rules loaded from a TSV file |
-| **SentencePiece** | [#1453](https://github.com/google/sentencepiece/pull/1453) · Handle missing values and reject unsupported collections in Python trainer options |
 | **Bazel** | [#34233](https://github.com/bazelbuild/bazel/pull/34233) · Avoid a crash when string separators overlap |
 | **Bazel** | [#34234](https://github.com/bazelbuild/bazel/pull/34234) · Handle numbers and incomplete literals in the JSON formatter |
 | **Bazel** | [#34241](https://github.com/bazelbuild/bazel/pull/34241) · Use the attribute default when comparing matching select branches |
